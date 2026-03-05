@@ -1,0 +1,172 @@
+﻿:root {
+  --bg-start: #f7fafc;
+  --bg-end: #e2e8f0;
+  --primary: #0f4c81;
+  --primary-2: #1d70b8;
+  --accent: #0a8f6a;
+  --card: #ffffffee;
+  --text: #1f2937;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 5% 5%, #d8efff, transparent 30%),
+              radial-gradient(circle at 90% 20%, #dfffe9, transparent 35%),
+              linear-gradient(120deg, var(--bg-start), var(--bg-end));
+  color: var(--text);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.orb-1 {
+  top: -140px;
+  left: -100px;
+  background: #99d4ff;
+}
+
+.orb-2 {
+  bottom: -160px;
+  right: -120px;
+  background: #9ee8c5;
+}
+
+.dashboard-card {
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid #dbe4ee;
+  box-shadow: 0 22px 45px rgba(18, 45, 75, 0.12);
+  animation: fadeInUp 0.55s ease;
+}
+
+.upload-panel {
+  border: 1px solid #dbe4ee;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 1rem;
+  height: 100%;
+}
+
+.display-title {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 700;
+  color: #102a43;
+  margin: 0;
+}
+
+.status-badge {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: #fff;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.drop-zone {
+  border: 2px dashed #a7c1da;
+  border-radius: 16px;
+  padding: 1.75rem 1.25rem;
+  background: linear-gradient(180deg, #f8fbff, #f2f8ff);
+  transition: all 0.2s ease;
+}
+
+.drop-zone.drag-active {
+  border-color: var(--primary);
+  background: #e9f4ff;
+  transform: translateY(-1px);
+}
+
+.drop-zone-inner {
+  animation: fadeIn 0.45s ease;
+}
+
+.drop-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+}
+
+.progress-modern {
+  height: 14px;
+  background: #e5edf5;
+}
+
+.progress-modern .progress-bar {
+  background: linear-gradient(90deg, var(--primary), #1a7ad5);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.metric-card {
+  border: 1px solid #dbe4ee;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: #fff;
+}
+
+.metric-card h6 {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.table thead th {
+  background: #f0f6fc;
+  color: #2d465f;
+  font-weight: 700;
+  border-bottom: 1px solid #d8e5f2;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .dashboard-card {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+
+  .drop-zone {
+    padding: 1.2rem 0.8rem;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
